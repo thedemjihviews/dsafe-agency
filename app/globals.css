@@ -41,3 +41,6 @@
 .adminForm button:disabled,.adminRemoveButton:disabled{opacity:.5;cursor:wait}
 .adminBack{display:inline-block;margin-top:28px;color:#aaa1b4;font-size:11px}
 @media(max-width:650px){.adminTop{height:70px;padding:0 6%}.adminWorkspace{padding:62px 7% 75px}.adminImageRow{grid-template-columns:1fr;gap:17px}.adminImagePreview{height:190px}.adminImageDetails h2{font-size:18px}.adminLogin{padding-top:65px}.adminLogin>.adminBrand{margin-bottom:55px}}
+
+.footerAdmin{justify-self:end;font:8px var(--mono);letter-spacing:1.4px;color:#91879f}
+@media(max-width:650px){footer .footerAdmin{justify-self:start}}
