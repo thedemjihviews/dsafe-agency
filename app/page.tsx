@@ -106,6 +106,7 @@ export default function Home() {
         <a className="logo" href="#"><i>D&apos;</i>SafeLabs</a>
         <p>Thoughtful design.<br/>Technology with purpose.</p>
         <a className="footerTop" href="#">BACK TO TOP ↑</a>
+        <a className="footerAdmin" href="/admin">ADMIN</a>
         <small>© 2026 D&apos;SafeLabs. ALL RIGHTS RESERVED.</small>
       </footer>
 
