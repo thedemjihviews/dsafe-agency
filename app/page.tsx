@@ -2,13 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-const projects = [
-  { key: "dsafemarket", name: "D'SafeMarket", type: "DIGITAL MARKETPLACE", description: "A trusted peer-to-peer marketplace built around escrow, secure transactions and seller accountability.", tone: "market", number: "01" },
-  { key: "adunni-prestige", name: "Adunni Prestige", type: "FASHION E-COMMERCE", description: "A considered shopping experience with a refined storefront and a smoother customer journey.", tone: "adunni", number: "02" },
-  { key: "fixflow", name: "FixFlow", type: "SERVICE PLATFORM", description: "A service platform designed to make finding and managing everyday help feel effortless.", tone: "fix", number: "03" },
-  { key: "naijaroof", name: "NaijaRoof", type: "PROPERTY PLATFORM", description: "A property discovery and listing experience connecting people with opportunities.", tone: "roof", number: "04" },
-  { key: "prestige-autos", name: "Prestige Autos", type: "AUTOMOTIVE PLATFORM", description: "A premium digital destination for discovering and trading vehicles.", tone: "auto", number: "05" },
-];
+type Project = { id: string; slug: string; name: string; category: string; description: string; image_url: string | null; website_url: string | null; sort_order: number };
+
+const projectTones: Record<string, string> = { dsafemarket: "market", "adunni-prestige": "adunni", fixflow: "fix", naijaroof: "roof", "prestige-autos": "auto" };
 
 const services = ["E-commerce experiences", "Marketplaces & platforms", "Business websites", "Property platforms", "Automotive platforms", "Service & booking systems", "Custom web applications", "AI-powered experiences"];
 
@@ -16,15 +12,15 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [chosenNeed, setChosenNeed] = useState("");
-  const [projectImages, setProjectImages] = useState<Record<string, string>>({});
+  const [projects, setProjects] = useState<Project[]>([]);
 
   useEffect(() => {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     if (!url || !key) return;
-    fetch(`${url}/rest/v1/site_images?select=project_key,image_url`, { headers: { apikey: key } })
+    fetch(`${url}/rest/v1/portfolio_projects?select=id,slug,name,category,description,image_url,website_url,sort_order&is_published=eq.true&order=sort_order.asc`, { headers: { apikey: key } })
       .then((response) => response.ok ? response.json() : [])
-      .then((rows: { project_key: string; image_url: string }[]) => setProjectImages(Object.fromEntries(rows.map((row) => [row.project_key, row.image_url]))))
+      .then((rows: Project[]) => setProjects(rows))
       .catch(() => undefined);
   }, []);
 
@@ -75,17 +71,21 @@ export default function Home() {
         <div className="sectionLabel">02 / SELECTED WORK</div>
         <header className="sectionHeader"><h2>Made with purpose.<br/><em>Built to matter.</em></h2><p>A selection of digital products shaped around real businesses, real people and real needs.</p></header>
         <div className="projectList">
-          {projects.map((project) => <article className="project" key={project.name}>
-            <div className="projectMeta"><span>{project.number}</span><small>{project.type}</small></div>
-            <div className={`projectVisual ${project.tone}`}>
-              {projectImages[project.key] ? <img className="projectPhoto" src={projectImages[project.key]} alt={`${project.name} project preview`} /> : <div className="previewFrame">
-                <div className="previewTop"><span/><span/><span/><i>{project.name.toLowerCase().replaceAll(" ", "")}.com</i></div>
-                <div className="previewBody"><div className="previewBrand">{project.name}</div><div className="previewHeadline">{project.tone === "market" ? "Trade with confidence." : project.tone === "adunni" ? "A little more you." : project.tone === "fix" ? "Life, flowing better." : project.tone === "roof" ? "Find your place." : "Driven by distinction."}</div><div className="previewSub">{project.type}</div><div className="previewBlocks"><span/><span/><span/></div></div>
-              </div>}
-              <div className="visualCaption">PROJECT STUDY <b>—</b> {project.number}</div>
-            </div>
-            <div className="projectInfo"><h3>{project.name}</h3><p>{project.description}</p><span className="projectArrow">↗</span></div>
-          </article>)}
+          {projects.map((project, index) => {
+            const tone = projectTones[project.slug] || "market";
+            const headline = tone === "market" ? "Trade with confidence." : tone === "adunni" ? "A little more you." : tone === "fix" ? "Life, flowing better." : tone === "roof" ? "Find your place." : tone === "auto" ? "Driven by distinction." : "Built with purpose.";
+            return <article className="project" key={project.id}>
+              <div className="projectMeta"><span>{String(index + 1).padStart(2, "0")}</span><small>{project.category}</small></div>
+              <div className={`projectVisual ${tone}`}>
+                {project.image_url ? <img className="projectPhoto" src={project.image_url} alt={`${project.name} project preview`} /> : <div className="previewFrame">
+                  <div className="previewTop"><span/><span/><span/><i>{project.slug}.com</i></div>
+                  <div className="previewBody"><div className="previewBrand">{project.name}</div><div className="previewHeadline">{headline}</div><div className="previewSub">{project.category}</div><div className="previewBlocks"><span/><span/><span/></div></div>
+                </div>}
+                <div className="visualCaption">PROJECT STUDY <b>—</b> {String(index + 1).padStart(2, "0")}</div>
+              </div>
+              <div className="projectInfo"><h3>{project.website_url ? <a href={project.website_url} target="_blank" rel="noreferrer">{project.name}</a> : project.name}</h3><p>{project.description}</p>{project.website_url ? <a className="projectArrow" href={project.website_url} target="_blank" rel="noreferrer" aria-label={`Visit ${project.name} website`}>↗</a> : <span className="projectArrow">↗</span>}</div>
+            </article>;
+          })}
         </div>
       </section>
 
