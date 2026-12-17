@@ -6,3 +6,38 @@
 @media(max-width:900px){.heroArt{right:-7%;width:53vw;opacity:.72}.project{grid-template-columns:80px minmax(0,1fr)}.projectInfo{grid-column:2}.projectInfo p{max-width:500px}.introBody,.sectionHeader{align-items:flex-start}.sectionHeader p{max-width:280px}}
 @media(max-width:650px){.nav{height:70px;padding:0 6%}.logo{font-size:20px}.navLinks{display:none}.navCta{margin-left:auto;margin-right:12px;padding:11px 12px;font-size:9px}.menuToggle{display:block}.mobileMenu{display:flex;position:fixed;z-index:19;top:70px;left:0;right:0;padding:24px 7% 30px;background:#100e17f5;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);flex-direction:column}.mobileMenu>a,.mobileMenu>button{display:flex;justify-content:space-between;align-items:center;padding:19px 0;border-bottom:1px solid var(--line);background:transparent;border-top:0;border-left:0;border-right:0;text-align:left;font-size:15px}.mobileMenu span{font:9px var(--mono);color:var(--purpleSoft)}.hero{height:auto;min-height:790px;padding:150px 7% 95px}.hero h1{font-size:clamp(52px,12vw,70px);letter-spacing:-3.5px;margin-top:32px}.heroCopy>p{font-size:13px;max-width:310px}.eyebrow{font-size:7px;gap:8px}.eyebrow b{width:12px}.heroArt{width:95vw;right:-35%;top:54%;opacity:.42}.artTag{font-size:6px;padding:8px}.heroFoot{font-size:7px;gap:12px}.heroFoot i{width:35px}.sectionPad{padding:85px 7%}.introBody,.sectionHeader{display:block;margin-top:28px}.intro h2,.sectionHeader h2{font-size:43px;letter-spacing:-2.2px}.introBody>div{margin-top:23px}.introBody p,.sectionHeader p{font-size:12px}.sectionHeader p{margin-top:20px}.sectionHeader{margin-bottom:38px}.project{grid-template-columns:1fr;gap:13px;padding:23px 0}.projectMeta{flex-direction:row;align-items:center;gap:16px}.projectMeta small{font-size:7px}.projectVisual{height:220px}.previewFrame{width:80%;height:77%}.previewBody{padding:13px 15px}.previewHeadline{margin-top:20px}.previewBlocks{margin-top:13px}.previewBlocks span{height:29px}.projectInfo{grid-column:1;padding-right:0}.projectInfo h3{font-size:17px}.projectInfo p{font-size:11px}.serviceList{grid-template-columns:1fr;margin-top:38px}.serviceRow{min-height:72px}.serviceRow:nth-child(odd){border-right:0}.serviceRow:nth-child(even){padding-left:0}.serviceRow b{font-size:12px}.closing{padding:95px 7%}.closing h2{font-size:49px;letter-spacing:-2.5px}.closing p{font-size:12px}footer{grid-template-columns:1fr;gap:10px;padding:42px 7%}footer .footerTop{justify-self:start}footer>small{grid-column:1;margin-top:17px}.assistantPanel{width:100%;border-left:0}.assistantContent{padding:42px 23px}.assistantContent h2{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Admin media manager */
+.projectPhoto{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.adminShell{min-height:100vh;background:#09090e;color:#f4f1fa;font-family:Manrope,Arial,sans-serif}
+.adminTop{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff1b}
+.adminBrand{font-size:21px;font-weight:800;letter-spacing:-1px}.adminBrand span{font:9px 'DM Mono',monospace;letter-spacing:1px;color:#bca4f5;margin-left:10px}
+.adminSignOut,.adminRemoveButton{border:1px solid #ffffff30;background:transparent;color:#eee;padding:11px 15px;font-size:11px;cursor:pointer}
+.adminWorkspace{max-width:1040px;margin:0 auto;padding:85px 30px 100px}
+.adminEyebrow{font:9px 'DM Mono',monospace;letter-spacing:1.5px;color:#bca4f5}
+.adminWorkspace h1,.adminLogin h1{font-size:clamp(42px,6vw,68px);line-height:1.05;letter-spacing:-3px;margin:22px 0 15px}
+.adminWorkspace h1 em,.adminLogin h1 em{font-style:normal;color:#c1a8ff}
+.adminIntro{max-width:560px;color:#aaa5b5;font-size:13px;line-height:1.9;margin:0 0 38px}
+.adminImageList{border-top:1px solid #ffffff1b}
+.adminImageRow{display:grid;grid-template-columns:250px 1fr;gap:28px;align-items:center;padding:23px 0;border-bottom:1px solid #ffffff1b}
+.adminImagePreview{height:155px;background:#15131d;border:1px solid #ffffff16;display:grid;place-items:center;overflow:hidden}
+.adminImagePreview img{width:100%;height:100%;object-fit:cover}.adminImagePreview span{font:8px 'DM Mono',monospace;letter-spacing:1px;color:#817b8e}
+.adminImageDetails>p{font:9px 'DM Mono',monospace;letter-spacing:1px;color:#9a8ab8;margin:0 0 9px}
+.adminImageDetails h2{font-size:20px;margin:0 0 17px;letter-spacing:-.5px}
+.adminImageActions{display:flex;gap:12px;align-items:center}
+.adminUploadButton{display:inline-flex;align-items:center;justify-content:center;background:#c1a8ff;color:#100d17;padding:12px 16px;font-size:11px;font-weight:800;cursor:pointer}
+.adminUploadButton input{display:none}.adminRemoveButton{padding:11px 14px;color:#c9bfcf}
+.adminFootnote{margin-top:25px;color:#827b8e;font-size:10px}
+.adminSuccess,.adminError{padding:13px 15px;font-size:11px;margin:0 0 18px;line-height:1.6}
+.adminSuccess{background:#14251e;color:#9ce0bb;border:1px solid #315b45}.adminError{background:#2a171b;color:#ffb8c0;border:1px solid #63313a}
+.adminLogin{width:min(480px,calc(100% - 42px));margin:0 auto;padding:90px 0}
+.adminLogin>.adminBrand{display:inline-block;margin-bottom:65px}.adminLogin h1{margin-top:18px}
+.adminForm{display:grid;gap:17px;margin-top:32px}
+.adminForm label{display:grid;gap:8px;color:#c7c0d0;font-size:11px}
+.adminForm input{width:100%;padding:15px;background:#12111a;border:1px solid #ffffff26;color:#fff;outline:none;font:13px Manrope,Arial,sans-serif}
+.adminForm input:focus{border-color:#a98ae9}
+.adminForm button{margin-top:7px;padding:16px;border:0;background:#c1a8ff;color:#100d17;font-size:12px;font-weight:800;cursor:pointer}
+.adminForm button:disabled,.adminRemoveButton:disabled{opacity:.5;cursor:wait}
+.adminBack{display:inline-block;margin-top:28px;color:#aaa1b4;font-size:11px}
+@media(max-width:650px){.adminTop{height:70px;padding:0 6%}.adminWorkspace{padding:62px 7% 75px}.adminImageRow{grid-template-columns:1fr;gap:17px}.adminImagePreview{height:190px}.adminImageDetails h2{font-size:18px}.adminLogin{padding-top:65px}.adminLogin>.adminBrand{margin-bottom:55px}}
