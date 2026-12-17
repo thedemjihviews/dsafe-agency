@@ -205,3 +205,32 @@ footer>small{grid-column:1/-1}
  [data-reveal]{opacity:1;transform:none;transition:none}
  .stageGlow,.panelBack,.panelFront,.stageOrbit{animation:none!important}
 }
+
+/* Site-wide interaction and entrance motion. Portfolio markup and content remain untouched. */
+@keyframes siteEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softFade{from{opacity:0}to{opacity:1}}
+@keyframes navDrop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+main{animation:softFade .55s ease both}
+.nav{animation:navDrop .65s cubic-bezier(.2,.7,.2,1) both}
+.heroCopy{animation:siteEnter .85s .12s cubic-bezier(.2,.7,.2,1) both}
+.heroStage{animation:softFade 1.1s .18s ease both}
+.heroFoot{animation:softFade .8s .5s ease both}
+button,a{ -webkit-tap-highlight-color:transparent}
+button:not(:disabled){transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease}
+a{transition:color .25s ease,opacity .25s ease}
+a:focus-visible,button:focus-visible{outline:2px solid var(--purpleSoft);outline-offset:4px}
+section[id]{scroll-margin-top:90px}
+.project,.serviceRow,.needChoices button{transition:transform .35s cubic-bezier(.2,.7,.2,1),background-color .3s ease,border-color .3s ease,box-shadow .3s ease}
+.project:hover{transform:translateY(-2px)}
+.serviceRow:hover{background-color:#ffffff07}
+.needChoices button:hover{border-color:#b99df0;background:#211a2d;transform:translateX(3px)}
+.needChoices button.selected{border-color:#b99df0;background:#241c32}
+.mobileMenu{transform-origin:top;animation:menuReveal .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes menuReveal{from{opacity:0;transform:translateY(-9px) scaleY(.98)}to{opacity:1;transform:translateY(0) scaleY(1)}}
+.assistantShade{animation:softFade .22s ease both}
+.assistantPanel{animation:panelEnter .42s cubic-bezier(.2,.75,.2,1) both}
+.primaryButton:active,.navCta:active,.copyBrief:active{transform:translateY(1px) scale(.985)}
+@media(prefers-reduced-motion:reduce){
+ main,.nav,.heroCopy,.heroStage,.heroFoot,.mobileMenu,.assistantShade,.assistantPanel{animation:none!important}
+ *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
