@@ -1,13 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const projects = [
-  { name: "D'SafeMarket", type: "DIGITAL MARKETPLACE", description: "A trusted peer-to-peer marketplace built around escrow, secure transactions and seller accountability.", tone: "market", number: "01" },
-  { name: "Adunni Prestige", type: "FASHION E-COMMERCE", description: "A considered shopping experience with a refined storefront and a smoother customer journey.", tone: "adunni", number: "02" },
-  { name: "FixFlow", type: "SERVICE PLATFORM", description: "A service platform designed to make finding and managing everyday help feel effortless.", tone: "fix", number: "03" },
-  { name: "NaijaRoof", type: "PROPERTY PLATFORM", description: "A property discovery and listing experience connecting people with opportunities.", tone: "roof", number: "04" },
-  { name: "Prestige Autos", type: "AUTOMOTIVE PLATFORM", description: "A premium digital destination for discovering and trading vehicles.", tone: "auto", number: "05" },
+  { key: "dsafemarket", name: "D'SafeMarket", type: "DIGITAL MARKETPLACE", description: "A trusted peer-to-peer marketplace built around escrow, secure transactions and seller accountability.", tone: "market", number: "01" },
+  { key: "adunni-prestige", name: "Adunni Prestige", type: "FASHION E-COMMERCE", description: "A considered shopping experience with a refined storefront and a smoother customer journey.", tone: "adunni", number: "02" },
+  { key: "fixflow", name: "FixFlow", type: "SERVICE PLATFORM", description: "A service platform designed to make finding and managing everyday help feel effortless.", tone: "fix", number: "03" },
+  { key: "naijaroof", name: "NaijaRoof", type: "PROPERTY PLATFORM", description: "A property discovery and listing experience connecting people with opportunities.", tone: "roof", number: "04" },
+  { key: "prestige-autos", name: "Prestige Autos", type: "AUTOMOTIVE PLATFORM", description: "A premium digital destination for discovering and trading vehicles.", tone: "auto", number: "05" },
 ];
 
 const services = ["E-commerce experiences", "Marketplaces & platforms", "Business websites", "Property platforms", "Automotive platforms", "Service & booking systems", "Custom web applications", "AI-powered experiences"];
@@ -16,6 +16,17 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [chosenNeed, setChosenNeed] = useState("");
+  const [projectImages, setProjectImages] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (!url || !key) return;
+    fetch(`${url}/rest/v1/site_images?select=project_key,image_url`, { headers: { apikey: key } })
+      .then((response) => response.ok ? response.json() : [])
+      .then((rows: { project_key: string; image_url: string }[]) => setProjectImages(Object.fromEntries(rows.map((row) => [row.project_key, row.image_url]))))
+      .catch(() => undefined);
+  }, []);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -67,10 +78,10 @@ export default function Home() {
           {projects.map((project) => <article className="project" key={project.name}>
             <div className="projectMeta"><span>{project.number}</span><small>{project.type}</small></div>
             <div className={`projectVisual ${project.tone}`}>
-              <div className="previewFrame">
+              {projectImages[project.key] ? <img className="projectPhoto" src={projectImages[project.key]} alt={`${project.name} project preview`} /> : <div className="previewFrame">
                 <div className="previewTop"><span/><span/><span/><i>{project.name.toLowerCase().replaceAll(" ", "")}.com</i></div>
                 <div className="previewBody"><div className="previewBrand">{project.name}</div><div className="previewHeadline">{project.tone === "market" ? "Trade with confidence." : project.tone === "adunni" ? "A little more you." : project.tone === "fix" ? "Life, flowing better." : project.tone === "roof" ? "Find your place." : "Driven by distinction."}</div><div className="previewSub">{project.type}</div><div className="previewBlocks"><span/><span/><span/></div></div>
-              </div>
+              </div>}
               <div className="visualCaption">PROJECT STUDY <b>—</b> {project.number}</div>
             </div>
             <div className="projectInfo"><h3>{project.name}</h3><p>{project.description}</p><span className="projectArrow">↗</span></div>
