@@ -7,14 +7,15 @@ export default function CatalogPage() {
   const [projects, setProjects] = useState<Project[]>(initialProjects);
   const [active, setActive] = useState('All');
   useEffect(() => {
-    if (!supabase) return;
+    const client = supabase;
+    if (!client) return;
     const load = async () => {
-      const { data, error } = await supabase.from('portfolio_projects').select('id,name,category,description,website_url,image_url,sort_order,is_published').order('sort_order');
+      const { data, error } = await client.from('portfolio_projects').select('id,name,category,description,website_url,image_url,sort_order,is_published').order('sort_order');
       if (!error && data) setProjects(data.map((p: any) => ({ id: p.id, name: p.name, type: p.category || 'Digital product', description: p.description || '', url: p.website_url || '', year: '2026', featured: !!p.is_published, image: p.image_url || '' })));
     };
     load();
-    const channel = supabase.channel('catalog-projects-live').on('postgres_changes', { event: '*', schema: 'public', table: 'portfolio_projects' }, load).subscribe();
-    return () => { supabase.removeChannel(channel); };
+    const channel = client.channel('catalog-projects-live').on('postgres_changes', { event: '*', schema: 'public', table: 'portfolio_projects' }, load).subscribe();
+    return () => { void client.removeChannel(channel); };
   }, []);
   const categories = useMemo(() => ['All', ...Array.from(new Set(projects.map(p => p.type).filter(Boolean)))], [projects]);
   const visible = projects.filter(p => active === 'All' || p.type === active);
