@@ -1968,7 +1968,7 @@ body {
 
 
 /* Build-your-website entry point */
-.build-website-heading h2 em,.catalog-hero h1 em,.catalog-toolbar h2 em{color:#bd8d67;font-family:Georgia,serif;font-weight:400}
+.catalog-hero h1 em,.catalog-toolbar h2 em{color:#bd8d67;font-family:Georgia,serif;font-weight:400}
 .catalog-page{min-height:100vh;background:#080808;color:#f4f1ed}
 .catalog-hero{padding:clamp(70px,10vw,135px) 8% 65px;border-bottom:1px solid rgba(255,255,255,.12)}
 .catalog-hero h1{font-size:clamp(54px,8vw,105px)}
