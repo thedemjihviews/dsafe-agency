@@ -8,6 +8,7 @@ export default function Header() {
         <a href="#studio">Studio</a>
         <a href="#work">Our work</a>
         <a href="/templates">Templates</a>
+        <a href="/catalog">Catalog</a>
         <a href="#services">Capabilities</a>
         <a href="#contact">Contact</a>
       </nav>
