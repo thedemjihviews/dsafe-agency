@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Session, User } from '@supabase/supabase-js';
+import type { Session } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
 import AdminAuthPage from '../pages/AdminAuthPage';
 import AdminPage from '../pages/AdminPage';
@@ -18,30 +18,28 @@ export default function AdminGate() {
     }
 
     let active = true;
-    const resolveSession = async (session: Session | null) => {
+    const applySession = (session: Session | null) => {
       if (!active) return;
       if (!session) {
         setState('signed-out');
         return;
       }
-
-      let user: User = session.user;
-      if (user.email?.toLowerCase() === ADMIN_EMAIL && user.app_metadata?.role !== 'admin') {
-        const refreshed = await supabase.auth.refreshSession();
-        if (refreshed.data.session) user = refreshed.data.session.user;
-      }
-
-      if (!active) return;
-      setState(
-        user.email?.toLowerCase() === ADMIN_EMAIL && user.app_metadata?.role === 'admin'
-          ? 'admin'
-          : 'not-admin'
-      );
+      const allowed = session.user.email?.toLowerCase() === ADMIN_EMAIL
+        && session.user.app_metadata?.role === 'admin';
+      setState(allowed ? 'admin' : 'not-admin');
     };
 
-    supabase.auth.getSession().then(({ data }) => resolveSession(data.session));
+    supabase.auth.getSession().then(async ({ data }) => {
+      let session = data.session;
+      if (session?.user.email?.toLowerCase() === ADMIN_EMAIL && session.user.app_metadata?.role !== 'admin') {
+        const refreshed = await supabase.auth.refreshSession();
+        if (refreshed.data.session) session = refreshed.data.session;
+      }
+      applySession(session);
+    });
+
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      void resolveSession(session);
+      applySession(session);
     });
 
     return () => {
