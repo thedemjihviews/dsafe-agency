@@ -1143,3 +1143,41 @@ body {
   .site-header .desktop-nav a { font-size: 6.5px; }
   .site-header .header-cta { font-size: 6.5px; padding: 7px 5px; }
 }
+
+/* Keep the editorial composition intact on narrow screens */
+@media (max-width: 800px) {
+  .editorial-project-grid { grid-template-columns: 1fr 1fr; }
+  .services-inner { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .manifesto { grid-template-columns: 1.1fr .9fr; gap: 5%; }
+  .approach-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .proof-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .journal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .editorial-project-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .editorial-project { padding: 6px; border-radius: 11px; }
+  .editorial-project-image { aspect-ratio: 1 / 1; border-radius: 7px; }
+  .editorial-project-meta { padding: 10px 4px 8px; gap: 5px; min-height: 108px; }
+  .editorial-project-meta h3 { font-size: 15px; line-height: 1.15; }
+  .editorial-project-meta p { font-size: 10px; line-height: 1.45; }
+  .editorial-project-meta > span { font-size: 9px; }
+  .project-tag { font-size: 8px; padding: 6px 7px; }
+  .project-checkout { min-height: 32px; margin: 0 4px 6px; padding: 0 9px; font-size: 9px; }
+  .services-inner { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 12px; }
+  .services-intro h2 { font-size: clamp(25px, 7vw, 34px); }
+  .services-intro > p { font-size: 11px; line-height: 1.5; }
+  .service-detail summary strong { font-size: 12px; }
+  .service-detail summary > span, .service-detail summary i { font-size: 9px; }
+  .manifesto { grid-template-columns: 1.05fr .95fr; gap: 12px; }
+  .manifesto h2 { font-size: clamp(25px, 7vw, 34px); }
+  .manifesto-side p { font-size: 10px; line-height: 1.55; }
+  .approach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .approach-grid article { padding: 13px 10px; }
+  .approach-grid h3 { font-size: 14px; }
+  .approach-grid p { font-size: 10px; line-height: 1.45; }
+  .proof-grid { grid-template-columns: 1fr; }
+  .journal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .journal-grid article { padding: 6px; }
+  .journal-grid h3 { font-size: 13px; }
+  .journal-grid p { font-size: 10px; }
+}
