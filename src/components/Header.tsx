@@ -1,17 +1,6 @@
-import { useEffect, useState } from 'react';
-
 export default function Header() {
-  const [compact, setCompact] = useState(false);
-
-  useEffect(() => {
-    const update = () => setCompact(window.innerWidth <= 560);
-    update();
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
-  }, []);
-
   return (
-    <header className={`site-header${compact ? ' is-compact' : ''}`}>
+    <header className="site-header">
       <a className="wordmark" href="#top" aria-label="D’SafeLabs home">
         D’Safe<span>Labs</span><i>.</i>
       </a>
