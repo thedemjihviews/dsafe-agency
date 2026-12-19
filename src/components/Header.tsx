@@ -7,6 +7,7 @@ export default function Header() {
       <nav className="desktop-nav" aria-label="Main navigation">
         <a href="#studio">Studio</a>
         <a href="#work">Our work</a>
+        <a href="/templates">Templates</a>
         <a href="#services">Capabilities</a>
         <a href="#contact">Contact</a>
       </nav>
