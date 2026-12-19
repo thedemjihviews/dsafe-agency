@@ -1965,3 +1965,39 @@ body {
 @media(prefers-reduced-motion:reduce) {
   .inquiry-overlay,.inquiry-drawer { animation:none; }
 }
+
+
+/* Build-your-website entry point */
+.build-website-section{position:relative;display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr);gap:clamp(30px,7vw,100px);align-items:center;background:#0b0a09;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.build-website-heading h2,.catalog-hero h1{margin:18px 0;color:#f4f1ed;font:600 clamp(43px,6vw,78px)/.98 'Space Grotesk',sans-serif;letter-spacing:-.075em}
+.build-website-heading h2 em,.catalog-hero h1 em,.catalog-toolbar h2 em{color:#bd8d67;font-family:Georgia,serif;font-weight:400}
+.build-website-heading p,.catalog-hero>p{max-width:440px;color:#aaa29b;font-size:14px;line-height:1.85}
+.build-website-form{padding:22px;border:1px solid rgba(189,141,103,.35);background:linear-gradient(145deg,#15120f,#0d0c0b);box-shadow:0 25px 70px rgba(0,0,0,.25)}
+.build-website-form textarea{display:block;width:100%;min-height:105px;resize:vertical;border:0;outline:0;background:transparent;color:#f4f1ed;font:16px/1.7 'DM Sans',sans-serif}
+.build-website-form textarea::placeholder{color:#827970}
+.build-website-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:17px;border-top:1px solid rgba(255,255,255,.12)}
+.build-website-actions a{color:#d2ad8f;font-size:12px;text-decoration:underline;text-underline-offset:5px}
+.build-website-actions button{min-height:44px;padding:0 19px;border:1px solid #b78660;background:#b78660;color:#080706;font-size:12px;font-weight:600;cursor:pointer}
+.build-website-actions button:hover{background:transparent;color:#e7c6aa}
+.catalog-page{min-height:100vh;background:#080808;color:#f4f1ed}
+.catalog-hero{padding:clamp(70px,10vw,135px) 8% 65px;border-bottom:1px solid rgba(255,255,255,.12)}
+.catalog-hero h1{font-size:clamp(54px,8vw,105px)}
+.catalog-hero>p{max-width:570px;font-size:16px}
+.catalog-count{margin-top:55px;padding-top:17px;border-top:1px solid rgba(255,255,255,.15);color:#bd8d67;font-size:10px;letter-spacing:1.5px}
+.catalog-library{padding:70px 8% 110px}
+.catalog-toolbar{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
+.catalog-toolbar h2{margin:12px 0 0;font:600 clamp(35px,5vw,58px)/1 'Space Grotesk',sans-serif;letter-spacing:-.07em}
+.catalog-filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.catalog-filters button{padding:9px 13px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#aaa29b;font-size:11px;cursor:pointer}
+.catalog-filters button.active,.catalog-filters button:hover{border-color:#bd8d67;background:rgba(189,141,103,.12);color:#e7c6aa}
+.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+.catalog-card{min-width:0}
+.catalog-card-image{position:relative;display:block;aspect-ratio:1.55;overflow:hidden;background:#15110e}
+.catalog-card-image img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.8) saturate(.78);transition:transform .7s,filter .5s}
+.catalog-card-image:hover img{transform:scale(1.04);filter:brightness(.95) saturate(.95)}
+.catalog-card-image span{position:absolute;left:17px;bottom:15px;color:#fff;font-size:10px;letter-spacing:.08em;text-shadow:0 1px 8px #000}
+.catalog-card-info{padding:19px 2px;border-top:1px solid rgba(255,255,255,.16)}
+.catalog-card-info h3{margin:0 0 9px;color:#f4f1ed;font:500 26px 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+.catalog-card-info p{max-width:600px;margin:0 0 13px;color:#aaa29b;font-size:13px;line-height:1.8}
+.catalog-card-info>a{color:#d2ad8f;font-size:11px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.build-website-section{grid-template-columns:1fr;gap:24px}.build-website-form{padding:17px}.catalog-hero,.catalog-library{padding-left:6%;padding-right:6%}.catalog-toolbar{align-items:flex-start;flex-direction:column}.catalog-filters{justify-content:flex-start}.catalog-grid{grid-template-columns:1fr;gap:28px}.catalog-card-image{aspect-ratio:1.3}}
