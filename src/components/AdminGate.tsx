@@ -12,7 +12,8 @@ export default function AdminGate() {
   const [state, setState] = useState<GateState>('checking');
 
   useEffect(() => {
-    if (!supabase) {
+    const client = supabase;
+    if (!client) {
       setState('config-error');
       return;
     }
@@ -29,16 +30,16 @@ export default function AdminGate() {
       setState(allowed ? 'admin' : 'not-admin');
     };
 
-    supabase.auth.getSession().then(async ({ data }) => {
+    client.auth.getSession().then(async ({ data }) => {
       let session = data.session;
       if (session?.user.email?.toLowerCase() === ADMIN_EMAIL && session.user.app_metadata?.role !== 'admin') {
-        const refreshed = await supabase.auth.refreshSession();
+        const refreshed = await client.auth.refreshSession();
         if (refreshed.data.session) session = refreshed.data.session;
       }
       applySession(session);
     });
 
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: listener } = client.auth.onAuthStateChange((_event, session) => {
       applySession(session);
     });
 
