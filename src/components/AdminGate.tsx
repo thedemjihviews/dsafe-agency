@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase';
 import AdminAuthPage from '../pages/AdminAuthPage';
 import AdminPage from '../pages/AdminPage';
 
-const ADMIN_EMAIL = 'erinfolamioladimeji2410@gmail.com';
+const ADMIN_EMAILS = ['erinfolamioladimeji2410@gmail.com', 'abdulrahmansofiyyah2@gmail.com'];
 
 type GateState = 'checking' | 'signed-out' | 'admin' | 'not-admin' | 'config-error';
 
@@ -25,24 +25,31 @@ export default function AdminGate() {
         setState('signed-out');
         return;
       }
-      const { data: membership, error } = await client.from('admin_users').select('user_id').eq('user_id', session.user.id).maybeSingle();
+      const email = session.user.email?.trim().toLowerCase() || '';
+      if (!ADMIN_EMAILS.includes(email)) {
+        setState('not-admin');
+        return;
+      }
+      const { data: membership, error } = await client
+        .from('admin_users')
+        .select('user_id')
+        .eq('user_id', session.user.id)
+        .maybeSingle();
       if (!active) return;
       if (error) { setState('config-error'); return; }
-      const allowed = session.user.email?.toLowerCase() === ADMIN_EMAIL && !!membership;
-      setState(allowed ? 'admin' : 'not-admin');
+      setState(membership ? 'admin' : 'not-admin');
     };
 
-    client.auth.getSession().then(async ({ data }) => {
-      let session = data.session;
-      if (session?.user.email?.toLowerCase() === ADMIN_EMAIL && session.user.app_metadata?.role !== 'admin') {
-        const refreshed = await client.auth.refreshSession();
-        if (refreshed.data.session) session = refreshed.data.session;
+    client.auth.getSession().then(({ data, error }) => {
+      if (error) {
+        if (active) setState('config-error');
+        return;
       }
-      applySession(session);
+      void applySession(data.session);
     });
 
     const { data: listener } = client.auth.onAuthStateChange((_event, session) => {
-      applySession(session);
+      void applySession(session);
     });
 
     return () => {
@@ -60,7 +67,7 @@ export default function AdminGate() {
     return <div className="admin-auth-screen"><p>Checking admin access...</p></div>;
   }
   if (state === 'config-error') {
-    return <div className="admin-auth-screen"><section className="admin-auth-card"><span className="eyebrow">D’SAFELABS / ADMIN</span><h1>Admin access unavailable</h1><p>Authentication is not configured for this deployment.</p></section></div>;
+    return <div className="admin-auth-screen"><section className="admin-auth-card"><span className="eyebrow">D’SAFELABS / ADMIN</span><h1>Admin access unavailable</h1><p>Authentication or admin permissions are not configured correctly.</p></section></div>;
   }
   if (state === 'signed-out') return <AdminAuthPage />;
   if (state === 'not-admin') {
