@@ -1756,3 +1756,146 @@ body {
 @media(prefers-reduced-motion:reduce) {
   .approach-stage,.approach-stage-marker i { transition:none; }
 }
+
+
+/* Phase 7 — brand philosophy editorial storytelling */
+.proof-section {
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 8% 28%,rgba(169,120,82,.09),transparent 36%),
+    #080808;
+}
+.philosophy-heading {
+  display:grid;
+  grid-template-columns:minmax(150px,.62fr) minmax(0,1.38fr);
+  gap:clamp(30px,7vw,105px);
+  align-items:start;
+  margin-bottom:clamp(42px,6vw,78px);
+}
+.philosophy-heading>.eyebrow {
+  padding-top:13px;
+  color:#bd8d67;
+}
+.philosophy-heading h2 {
+  max-width:850px;
+  margin:0 0 24px;
+  color:#f4f1ed;
+  font:600 clamp(48px,7vw,94px)/.98 'Space Grotesk',sans-serif;
+  letter-spacing:-.085em;
+}
+.philosophy-heading h2 em {
+  color:#bd8d67;
+  font-family:Georgia,serif;
+  font-weight:400;
+}
+.philosophy-heading>div>p {
+  max-width:620px;
+  margin:0;
+  color:#aaa29b;
+  font-size:clamp(14px,1.25vw,17px);
+  line-height:1.9;
+}
+.philosophy-story {
+  display:grid;
+  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  gap:clamp(28px,5vw,76px);
+  align-items:stretch;
+}
+.philosophy-image {
+  position:relative;
+  min-height:450px;
+  overflow:hidden;
+  background:#15110e;
+  border:1px solid rgba(255,255,255,.12);
+}
+.philosophy-image::after {
+  content:"";
+  position:absolute;
+  inset:35% 0 0;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.7));
+  pointer-events:none;
+}
+.philosophy-image img {
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:450px;
+  object-fit:cover;
+  filter:brightness(.72) saturate(.72) contrast(1.06);
+  transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .7s;
+}
+.philosophy-image:hover img {
+  transform:scale(1.035);
+  filter:brightness(.86) saturate(.85) contrast(1.04);
+}
+.philosophy-image>span {
+  position:absolute;
+  z-index:1;
+  left:24px;
+  bottom:22px;
+  color:#f0e8df;
+  font-size:9px;
+  letter-spacing:1.7px;
+}
+.philosophy-principles {
+  border-top:1px solid rgba(255,255,255,.2);
+}
+.philosophy-principles article {
+  display:grid;
+  grid-template-columns:76px minmax(0,1fr);
+  gap:15px;
+  padding:28px 4px 30px;
+  border-bottom:1px solid rgba(255,255,255,.15);
+  transition:padding .35s ease,background .35s ease;
+}
+.philosophy-principles article:hover {
+  padding-left:13px;
+  background:linear-gradient(90deg,rgba(169,120,82,.1),transparent);
+}
+.philosophy-principles article>span {
+  padding-top:6px;
+  color:#bd8d67;
+  font:500 10px 'Space Grotesk',sans-serif;
+  letter-spacing:.1em;
+}
+.philosophy-principles h3 {
+  margin:0 0 10px;
+  color:#f2eee9;
+  font:500 clamp(21px,2.2vw,29px)/1.15 'Space Grotesk',sans-serif;
+  letter-spacing:-.05em;
+}
+.philosophy-principles p {
+  max-width:440px;
+  margin:0;
+  color:#aaa29b;
+  font-size:13px;
+  line-height:1.85;
+}
+.philosophy-signoff {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  margin-top:36px;
+  padding-top:15px;
+  border-top:1px solid rgba(255,255,255,.13);
+  color:#81766c;
+  font-size:9px;
+  letter-spacing:1.5px;
+}
+@media(max-width:760px) {
+  .philosophy-heading { grid-template-columns:1fr;gap:20px;margin-bottom:35px; }
+  .philosophy-heading h2 { font-size:clamp(45px,10vw,68px); }
+  .philosophy-story { grid-template-columns:1fr;gap:28px; }
+  .philosophy-image,.philosophy-image img { min-height:290px; }
+  .philosophy-principles article { grid-template-columns:55px minmax(0,1fr);padding:23px 2px 25px; }
+}
+@media(max-width:420px) {
+  .philosophy-heading h2 { font-size:43px; }
+  .philosophy-image,.philosophy-image img { min-height:240px; }
+  .philosophy-principles article { grid-template-columns:1fr;gap:9px; }
+  .philosophy-signoff { flex-direction:column;gap:8px;font-size:8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .philosophy-image img,.philosophy-principles article { transition:none; }
+}
