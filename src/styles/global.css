@@ -1181,3 +1181,110 @@ body {
   .journal-grid h3 { font-size: 13px; }
   .journal-grid p { font-size: 10px; }
 }
+
+.ai-workspace {
+  min-height: 100svh;
+  background: #050505;
+  color: #f4f1ed;
+  display: flex;
+  flex-direction: column;
+}
+.ai-topbar {
+  min-height: 76px;
+  padding: 0 clamp(16px, 5vw, 76px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.ai-mode-switch {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 999px;
+  background: #0c0c0c;
+}
+.ai-mode-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #aaa29b;
+  padding: 11px 17px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.ai-mode-switch button.active { background: #a97852; color: #080706; }
+.ai-back-link { color: #c8bdb3; font-size: 12px; }
+.ai-chat-stage {
+  width: min(900px, 100%);
+  min-height: calc(100svh - 76px);
+  margin: 0 auto;
+  padding: clamp(50px, 9vh, 105px) 24px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ai-welcome { max-width: 650px; text-align: center; }
+.ai-orb {
+  width: 78px; height: 78px; margin: 0 auto 26px;
+  display: grid; place-items: center; position: relative;
+  border: 1px solid rgba(190,145,108,.5); border-radius: 28px;
+  color: #d1a17a;
+  background: radial-gradient(circle at 30% 20%, rgba(186,137,96,.24), #12100f 68%);
+  box-shadow: 0 0 60px rgba(169,120,82,.12), inset 0 1px 12px rgba(255,255,255,.07);
+}
+.ai-orb span { position:absolute; width:7px; height:7px; right:14px; bottom:13px; border-radius:50%; background:#b78660; box-shadow:0 0 12px #b78660; }
+.ai-welcome h1 {
+  margin: 18px 0 12px;
+  font: 600 clamp(38px, 6vw, 64px)/1.03 'Space Grotesk', sans-serif;
+  letter-spacing: -.07em;
+}
+.ai-welcome h1 em { color: #bd8d67; font-family: Georgia,serif; font-weight:400; }
+.ai-welcome p { max-width: 550px; margin: 0 auto; color:#aaa29b; font-size:15px; line-height:1.7; }
+.ai-prompt-suggestions { width:min(660px,100%); display:grid; grid-template-columns:1fr; gap:9px; margin:45px 0 25px; }
+.ai-small-label { color:#b78660; font-size:10px; letter-spacing:1.5px; margin-bottom:3px; }
+.ai-prompt-suggestions button {
+  text-align:left; padding:14px 17px; color:#d5cec7; background:#0c0c0c;
+  border:1px solid rgba(255,255,255,.12); border-radius:11px; cursor:pointer;
+}
+.ai-prompt-suggestions button:hover { border-color:rgba(183,134,96,.65); background:#12100f; }
+.ai-build-empty {
+  width:min(660px,100%); margin:48px 0 25px; padding:34px;
+  border:1px solid rgba(255,255,255,.12); border-radius:16px;
+  background:linear-gradient(145deg,#171513,#090909); text-align:center; color:#bd8d67;
+}
+.ai-build-empty h2 { color:#f4f1ed; font:500 23px 'Space Grotesk',sans-serif; }
+.ai-build-empty p { color:#aaa29b; font-size:13px; line-height:1.6; }
+.ai-composer {
+  width:min(720px,100%); margin-top:auto; padding:16px;
+  border:1px solid rgba(255,255,255,.18); border-radius:16px;
+  background:#101010; box-shadow:0 18px 55px rgba(0,0,0,.4);
+}
+.ai-composer textarea {
+  width:100%; resize:vertical; border:0; outline:0; background:transparent;
+  color:#f4f1ed; font:14px/1.6 'DM Sans',sans-serif; min-height:54px;
+}
+.ai-composer textarea::placeholder { color:#77716c; }
+.ai-composer-bottom { display:flex; align-items:center; justify-content:space-between; gap:12px; color:#827a73; font-size:10px; }
+.ai-composer-bottom button {
+  width:38px; height:38px; display:grid; place-items:center; border:0; border-radius:50%;
+  background:#a97852; color:#080706; cursor:pointer;
+}
+.ai-composer-bottom button:disabled { opacity:.35; cursor:not-allowed; }
+.ai-notice { color:#6f6862; font-size:10px; text-align:center; margin:16px 0 0; }
+@media(max-width:560px) {
+  .ai-topbar { min-height:64px; padding-inline:12px; gap:8px; }
+  .ai-topbar .wordmark { font-size:15px; }
+  .ai-mode-switch button { padding:9px 10px; gap:5px; font-size:10px; }
+  .ai-back-link { font-size:9px; white-space:nowrap; }
+  .ai-chat-stage { min-height:calc(100svh - 64px); padding:55px 15px 20px; }
+  .ai-welcome h1 { font-size:39px; }
+  .ai-welcome p { font-size:13px; }
+  .ai-prompt-suggestions { margin-top:32px; }
+  .ai-prompt-suggestions button { font-size:12px; }
+}
