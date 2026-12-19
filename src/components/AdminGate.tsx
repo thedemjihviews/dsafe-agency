@@ -25,8 +25,10 @@ export default function AdminGate() {
         setState('signed-out');
         return;
       }
-      const allowed = session.user.email?.toLowerCase() === ADMIN_EMAIL
-        && session.user.app_metadata?.role === 'admin';
+      const { data: membership, error } = await client.from('admin_users').select('user_id').eq('user_id', session.user.id).maybeSingle();
+      if (!active) return;
+      if (error) { setState('config-error'); return; }
+      const allowed = session.user.email?.toLowerCase() === ADMIN_EMAIL && !!membership;
       setState(allowed ? 'admin' : 'not-admin');
     };
 
