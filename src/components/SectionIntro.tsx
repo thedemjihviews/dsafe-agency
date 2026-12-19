@@ -1,0 +1,1 @@
+export default function SectionIntro({eyebrow,title,copy}:{eyebrow:string;title:string;copy?:string}){return <div className="section-intro"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{copy&&<p>{copy}</p>}</div>}

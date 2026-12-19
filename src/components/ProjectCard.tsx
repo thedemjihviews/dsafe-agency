@@ -1,0 +1,3 @@
+import { ArrowUpRight } from 'lucide-react';
+import type { Project } from '../data/projects';
+export default function ProjectCard({project,index}:{project:Project;index:number}){return <a className={'project-card project-'+index} href={project.url||'#'} target={project.url?.startsWith('http')?'_blank':undefined} rel="noreferrer"><div className="project-art"><span className="project-index">0{index+1}</span><div className="art-orbit"/><div className="art-word">{project.name.split(' ')[0]}</div><span className="art-type">{project.type}</span><span className="project-open"><ArrowUpRight size={20}/></span></div><div className="project-meta"><div><h3>{project.name}</h3><p>{project.description}</p></div><span>{project.year}</span></div></a>}

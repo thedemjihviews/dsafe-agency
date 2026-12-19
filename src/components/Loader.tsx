@@ -1,0 +1,2 @@
+import { motion } from 'framer-motion';
+export default function Loader(){return <motion.div className="loader" initial={{opacity:1}} exit={{opacity:0,transition:{duration:.65}}}><div className="loader-mark">D<span>.</span></div><motion.div className="loader-line" initial={{scaleX:0}} animate={{scaleX:1}} transition={{duration:1,ease:'easeInOut'}}/><p>BUILDING WHAT'S NEXT</p></motion.div>}
