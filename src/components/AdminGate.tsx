@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase';
 import AdminAuthPage from '../pages/AdminAuthPage';
 import AdminPage from '../pages/AdminPage';
 
-const ADMIN_EMAILS = ['erinfolamioladimeji2410@gmail.com', 'abdulrahmansofiyyah2@gmail.com'];
+const ADMIN_EMAIL = 'erinfolamioladimeji2410@gmail.com';
 
 type GateState = 'checking' | 'signed-out' | 'admin' | 'not-admin' | 'config-error';
 
@@ -26,7 +26,7 @@ export default function AdminGate() {
         return;
       }
       const email = session.user.email?.trim().toLowerCase() || '';
-      if (!ADMIN_EMAILS.includes(email)) {
+      if (email !== ADMIN_EMAIL) {
         setState('not-admin');
         return;
       }
