@@ -6,7 +6,7 @@ import { initialProjects, type Project } from '../data/projects';
 const projectImages: Record<string, string> = {
   'dsafemarket': 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=88',
   'naijaroof': 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1600&q=88',
-  'fixflow': 'https://images.unsplash.com/photo-1581091226825-a6a2a5ee158?auto=format&fit=crop&w=1600&q=88',
+  'fixflow': 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=88',
   'prestige-autos': 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=88',
   'adunni-prestige': 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=88',
 };
@@ -14,7 +14,8 @@ const projectImages: Record<string, string> = {
 function imageFor(project: Project) {
   if (project.image) return project.image;
   const key = project.id.toLowerCase().replace(/[^a-z0-9-]/g, '');
-  return projectImages[key] || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=88';
+  const nameKey = project.name.toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-');
+  return projectImages[key] || projectImages[nameKey] || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=88';
 }
 
 export default function CatalogPage() {
