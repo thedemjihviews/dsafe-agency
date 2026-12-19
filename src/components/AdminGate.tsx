@@ -19,7 +19,7 @@ export default function AdminGate() {
     }
 
     let active = true;
-    const applySession = (session: Session | null) => {
+    const applySession = async (session: Session | null) => {
       if (!active) return;
       if (!session) {
         setState('signed-out');
