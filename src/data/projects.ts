@@ -6,6 +6,7 @@ export type Project = {
   url: string;
   year: string;
   featured: boolean;
+  image?: string;
 };
 
 export const initialProjects: Project[] = [
