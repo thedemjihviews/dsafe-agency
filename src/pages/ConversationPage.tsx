@@ -9,7 +9,7 @@ const prompts = [
 
 export default function ConversationPage() {
   const [mode, setMode] = useState<'converse' | 'build'>('converse');
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState(() => new URLSearchParams(window.location.search).get('prompt') || '');
 
   return (
     <main className="ai-workspace">
