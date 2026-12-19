@@ -4,12 +4,14 @@ import Loader from './components/Loader';
 import AdminGate from './components/AdminGate';
 import HomePage from './pages/HomePage';
 import ConversationPage from './pages/ConversationPage';
+import TemplatesPage from './pages/TemplatesPage';
 
 export default function App() {
   const [ready, setReady] = useState(false);
   const currentPath = window.location.pathname.replace(/\/$/, '');
   const isAdmin = currentPath === '/admin';
   const isConversation = currentPath === '/conversation';
+  const isTemplates = currentPath === '/templates';
 
   useEffect(() => {
     const timer = window.setTimeout(() => setReady(true), 1250);
@@ -19,7 +21,7 @@ export default function App() {
   return (
     <>
       <AnimatePresence>{!ready && <Loader key="loader" />}</AnimatePresence>
-      {ready && (isAdmin ? <AdminGate /> : isConversation ? <ConversationPage /> : <HomePage />)}
+      {ready && (isAdmin ? <AdminGate /> : isConversation ? <ConversationPage /> : isTemplates ? <TemplatesPage /> : <HomePage />)}
     </>
   );
 }
